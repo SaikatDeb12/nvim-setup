@@ -42,6 +42,10 @@ vim.g.neovide_background_color = "#1e1e1e" .. alpha()
 -- })
 
 -------------------------------------------------------------------------------------------------
+-- Disable the default netwr file explorer
+-- vim.g.loaded_netrw = 1
+-- vim.g.loaded_netrwPlugin = 1
+
 -- Neovim specific settings
 vim.wo.number = true -- Make line numbers default (default: false)
 vim.o.relativenumber = true -- Set relative numbered lines (default: false)
