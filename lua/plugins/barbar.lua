@@ -13,22 +13,20 @@ return {
 		animation = true,
 		insert_at_start = true,
 		clickable = true,
+
+		maximum_padding = 2,
+		maximum_length = 10,
+		minimum_length = 0,
+
 		icons = {
 			buffer_index = true,
 			buffer_number = false,
 			button = "",
-			diagnostics = {
-				[vim.diagnostic.severity.ERROR] = { enabled = true, icon = " " },
-				[vim.diagnostic.severity.WARN] = { enabled = true, icon = " " },
-				[vim.diagnostic.severity.INFO] = { enabled = true, icon = " " },
-				[vim.diagnostic.severity.HINT] = { enabled = true, icon = "󰌶 " },
-			},
 			filetype = {
 				enabled = true,
 			},
 		},
 	},
-
 	config = function(_, opts)
 		require("barbar").setup(opts)
 
