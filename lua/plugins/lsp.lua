@@ -155,6 +155,30 @@ return {
 						}))
 					end, "[T]oggle Inlay [H]ints")
 				end
+				if client and client.name == "prismals" then
+					local group = vim.api.nvim_create_augroup("PrismaFormatting", {
+						clear = false,
+					})
+
+					vim.api.nvim_clear_autocmds({
+						group = group,
+						buffer = event.buf,
+					})
+
+					vim.api.nvim_create_autocmd("BufWritePre", {
+						group = group,
+						buffer = event.buf,
+						callback = function()
+							vim.lsp.buf.format({
+								bufnr = event.buf,
+								async = false,
+								filter = function(format_client)
+									return format_client.name == "prismals"
+								end,
+							})
+						end,
+					})
+				end
 			end,
 		})
 
@@ -202,6 +226,9 @@ return {
 			terraformls = {},
 			jsonls = {},
 			yamlls = {},
+
+			-- Prisma
+			prismals = {},
 
 			------------------------------------------------------------------
 			-- Lua
@@ -293,6 +320,7 @@ return {
 			"eslint_d",
 			"shfmt",
 			"clang-format",
+			"prisma-language-server",
 		})
 
 		require("mason-tool-installer").setup({

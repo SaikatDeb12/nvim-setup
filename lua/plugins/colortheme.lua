@@ -1,17 +1,71 @@
 return {
-	-- {
-	-- 	"sontungexpt/witch",
-	-- 	priority = 1000,
-	-- 	lazy = false,
-	-- 	opts = {
-	-- 		theme = {
-	-- 			style = "dark",
-	-- 		},
-	-- 	},
-	-- 	config = function(_, opts)
-	-- 		require("witch").setup(opts)
-	-- 	end,
-	-- },
+	{
+		"catppuccin/nvim",
+		name = "catppuccin",
+		priority = 1000,
+		config = function()
+			require("catppuccin").setup({
+				flavour = "latte",
+				transparent_background = false,
+				term_colors = true,
+
+				styles = {
+					comments = { "italic" },
+					conditionals = { "italic" },
+					functions = {},
+					keywords = {},
+					strings = {},
+				},
+
+				integrations = {
+					cmp = true,
+					gitsigns = true,
+					nvimtree = true,
+					treesitter = true,
+					native_lsp = {
+						enabled = true,
+					},
+				},
+			})
+		end,
+	},
+	{
+		"maxmx03/solarized.nvim",
+		lazy = false,
+		priority = 1000,
+
+		config = function()
+			vim.o.termguicolors = true
+
+			-- Change to "dark" or "light"
+			vim.o.background = "dark"
+
+			require("solarized").setup({
+				transparent = {
+					enabled = false,
+				},
+
+				styles = {
+					enabled = true,
+					comments = {},
+					functions = {},
+					variables = {},
+					keywords = {},
+					strings = {},
+				},
+
+				plugins = {
+					treesitter = true,
+					lspconfig = true,
+					cmp = true,
+					gitsigns = true,
+					telescope = true,
+					nvimtree = true,
+					bufferline = true,
+				},
+			})
+		end,
+	},
 	{
 		"sainnhe/sonokai",
 		lazy = false,
@@ -92,11 +146,6 @@ return {
 				transparent = true,
 			}
 		end,
-	},
-	{
-		"catppuccin/nvim",
-		name = "catppuccin",
-		priority = 1000,
 	},
 	{
 		"vague2k/vague.nvim",

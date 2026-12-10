@@ -96,5 +96,47 @@ return {
 				end
 			end,
 		})
+
+		-- Prisma LSP formatting on save
+		local prisma_group = vim.api.nvim_create_augroup("PrismaFormatting", {
+			clear = true,
+		})
+
+		vim.api.nvim_create_autocmd("LspAttach", {
+			group = prisma_group,
+			callback = function(args)
+				local client = vim.lsp.get_client_by_id(args.data.client_id)
+				local bufnr = args.buf
+
+				-- Only handle Prisma files
+				if vim.bo[bufnr].filetype ~= "prisma" then
+					return
+				end
+
+				-- Check whether Prisma LSP supports formatting
+				if not client or not client:supports_method("textDocument/formatting") then
+					return
+				end
+
+				vim.api.nvim_clear_autocmds({
+					group = prisma_group,
+					buffer = bufnr,
+				})
+
+				vim.api.nvim_create_autocmd("BufWritePre", {
+					group = prisma_group,
+					buffer = bufnr,
+					callback = function()
+						vim.lsp.buf.format({
+							bufnr = bufnr,
+							async = false,
+							filter = function(format_client)
+								return format_client.id == client.id
+							end,
+						})
+					end,
+				})
+			end,
+		})
 	end,
 }

@@ -50,8 +50,9 @@ require("lazy").setup({
 	require("plugins.barbar"),
 })
 
-vim.g.catppuccin_flavor = "light"
-vim.cmd.colorscheme("catppuccin")
+vim.o.background = "light"
+vim.cmd.colorscheme("solarized")
+-- vim.cmd.colorscheme("catppuccin")
 -- vim.cmd.colorscheme("ayu-mirage")
 -- vim.cmd.colorscheme("tokyonight")
 -- vim.cmd.colorscheme("bamboo")
