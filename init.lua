@@ -50,14 +50,15 @@ require("lazy").setup({
 	require("plugins.barbar"),
 })
 
-vim.o.background = "light"
-vim.cmd.colorscheme("solarized")
--- vim.cmd.colorscheme("catppuccin")
+vim.o.background = "dark"
+vim.cmd.colorscheme("catppuccin")
+-- vim.cmd.colorscheme("solarized")
+
 -- vim.cmd.colorscheme("ayu-mirage")
 -- vim.cmd.colorscheme("tokyonight")
 -- vim.cmd.colorscheme("bamboo")
 -- vim.cmd.colorscheme("darcula-dark")
--- vim.cmd.colorscheme("kanagawa-wave")
+-- vim.cmd.colorscheme("kanagawa")
 -- vim.cmd.colorscheme("miasma")
 --
 -- vim.cmd.colorscheme("sonokai")

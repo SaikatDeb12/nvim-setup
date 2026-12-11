@@ -5,7 +5,7 @@ return {
 		priority = 1000,
 		config = function()
 			require("catppuccin").setup({
-				flavour = "latte",
+				flavour = "mocha",
 				transparent_background = false,
 				term_colors = true,
 
@@ -82,25 +82,49 @@ return {
 		},
 	},
 	{
-		"wtfox/jellybeans.nvim",
+		"rebelot/kanagawa.nvim",
 		lazy = false,
 		priority = 1000,
-		opts = {
-			transparent = true,
-			italics = true,
-			bold = true,
-			flat_ui = true, -- toggles "flat UI" for pickers
-			background = {
-				dark = "jellybeans", -- default dark palette
-				light = "jellybeans_muted", -- default light palette
-			},
-			plugins = {
-				all = false,
-				auto = true, -- will read lazy.nvim and apply the colors for plugins that are installed
-			},
-			on_highlights = function(highlights, colors) end,
-			on_colors = function(colors) end,
-		}, -- Optional
+
+		config = function()
+			require("kanagawa").setup({
+				compile = false,
+				undercurl = true,
+
+				commentStyle = { italic = true },
+				functionStyle = {},
+				keywordStyle = { italic = true },
+				statementStyle = { bold = true },
+				typeStyle = {},
+
+				transparent = false,
+				dimInactive = false,
+				terminalColors = true,
+
+				colors = {
+					palette = {},
+					theme = {
+						wave = {},
+						lotus = {},
+						dragon = {},
+						all = {},
+					},
+				},
+
+				overrides = function(colors)
+					return {}
+				end,
+
+				theme = "wave",
+
+				background = {
+					dark = "dragon",
+					light = "lotus",
+				},
+			})
+
+			vim.o.termguicolors = true
+		end,
 	},
 	{
 		"ribru17/bamboo.nvim",
@@ -176,9 +200,6 @@ return {
 	-- {
 	-- 	"joshdick/onedark.vim",
 	-- },
-	{
-		"rebelot/kanagawa.nvim",
-	},
 	{
 		"sainnhe/everforest",
 	},
