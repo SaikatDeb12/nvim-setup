@@ -30,7 +30,7 @@ return {
 		"hrsh7th/cmp-nvim-lsp",
 
 		-- Shows function signatures / parameters inside nvim-cmp.
-		"hrsh7th/cmp-nvim-lsp-signature-help",
+		-- "hrsh7th/cmp-nvim-lsp-signature-help",
 	},
 
 	config = function()
@@ -108,6 +108,8 @@ return {
 				-- Go to declaration
 				map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
 
+				-- to get signature help in insert mode
+				map("<C-k>", vim.lsp.buf.signature_help, "Signature Help", "i")
 				-- Get current LSP client
 				local client = vim.lsp.get_client_by_id(event.data.client_id)
 

@@ -1,16 +1,18 @@
 return {
 	{
-		-- Treesitter
 		"nvim-treesitter/nvim-treesitter",
+		branch = "main",
+		lazy = false,
 		build = ":TSUpdate",
-		main = "nvim-treesitter.configs",
-
-		opts = {
-			ensure_installed = {
+		config = function()
+			require("nvim-treesitter").install({
 				"lua",
 				"python",
 				"javascript",
 				"typescript",
+				"tsx",
+				"c",
+				"cpp",
 				"vimdoc",
 				"vim",
 				"regex",
@@ -30,43 +32,21 @@ return {
 				"markdown",
 				"markdown_inline",
 				"bash",
-				"tsx",
 				"css",
 				"html",
-				"cpp",
-			},
+			})
 
-			auto_install = true,
-
-			highlight = {
-				enable = true,
-				additional_vim_regex_highlighting = { "ruby" },
-			},
-
-			indent = {
-				enable = true,
-				disable = { "ruby" },
-			},
-		},
+			vim.api.nvim_create_autocmd("FileType", {
+				group = vim.api.nvim_create_augroup("user-treesitter", { clear = true }),
+				callback = function(args)
+					-- highlighting; skipped if there is no parser
+					pcall(vim.treesitter.start, args.buf)
+				end,
+			})
+		end,
 	},
-
 	{
-		-- Treesitter Context
 		"nvim-treesitter/nvim-treesitter-context",
-		dependencies = {
-			"nvim-treesitter/nvim-treesitter",
-		},
-
-		opts = {
-			enable = true,
-			max_lines = 0, -- No limit
-			min_window_height = 0,
-			line_numbers = true,
-			multiline_threshold = 20,
-			trim_scope = "outer",
-			mode = "cursor",
-			separator = nil,
-			zindex = 20,
-		},
+		opts = { max_lines = 0, multiline_threshold = 20, mode = "cursor" },
 	},
 }
