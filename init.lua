@@ -12,6 +12,10 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 	end
 end
 
+-- options to make the title of Neovide show only the current root folder
+vim.opt.title = true
+vim.opt.titlestring = "%{fnamemodify(getcwd(), ':t')}"
+
 ---@type vim.Option
 local rtp = vim.opt.rtp
 rtp:prepend(lazypath)
@@ -20,7 +24,8 @@ require("lazy").setup({
 	require("plugins.neotree"),
 	-- require("plugins.triptych"),
 	require("plugins.colortheme"),
-	-- require("plugins.bufferline"),
+	require("plugins.bufferline"),
+	-- require("plugins.barbar"),
 	require("plugins.alpha"),
 	-- require("plugins.snacks"),
 	require("plugins.lualine"),
@@ -47,7 +52,6 @@ require("lazy").setup({
 	require("plugins.mini-bufremove"),
 	require("plugins.undotree"),
 	require("plugins.richCord"),
-	require("plugins.barbar"),
 })
 
 vim.o.background = "dark"
