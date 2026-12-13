@@ -32,6 +32,9 @@ return {
 				"markdown",
 				"markdown_inline",
 				"bash",
+				"vue",
+				"xml",
+				"svelte",
 				"css",
 				"html",
 			})
